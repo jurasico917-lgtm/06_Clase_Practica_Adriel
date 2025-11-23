@@ -1,0 +1,172 @@
+/* ================================
+   THEME COLORS
+================================ */
+:root {
+    --bg: #0f172a;            /* fondo oscuro */
+    --card: #1e293b;          /* tarjetas / contenedores */
+    --accent: #38bdf8;        /* azul brillante */
+    --accent-hover: #0ea5e9;
+    --text: #e2e8f0;          /* texto principal */
+    --muted: #94a3b8;         /* texto secundario */
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --border-light: rgba(255,255,255,0.08);
+}
+
+/* ================================
+   BASE GENERAL
+================================ */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+}
+
+/* Centrado general */
+.container {
+    width: 420px;
+    background: var(--card);
+    padding: 30px;
+    margin: 60px auto;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.6);
+    border: 1px solid var(--border-light);
+    animation: fadeIn .5s ease-out;
+}
+
+/* Animación suave */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Títulos */
+h1, h2 {
+    text-align: center;
+    color: var(--accent);
+    margin-bottom: 22px;
+    letter-spacing: 0.5px;
+}
+
+/* ================================
+   FORMULARIOS
+================================ */
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #0f172a;
+    color: var(--text);
+    border: 1px solid var(--border-light);
+    transition: border .2s ease, background .2s ease;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border: 1px solid var(--accent);
+    background: #122033;
+}
+
+/* Botón principal */
+button {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent);
+    border: none;
+    color: #000;
+    font-weight: bold;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background .2s ease, transform .2s ease;
+}
+
+button:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+/* Botón de eliminar */
+.delete-btn {
+    background: var(--danger);
+    color: white;
+}
+
+.delete-btn:hover {
+    background: var(--danger-hover);
+}
+
+/* ================================
+   LISTAS / ITEMS
+================================ */
+.list-item {
+    margin-bottom: 15px;
+    padding: 15px;
+    background: var(--card);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+}
+
+.list-item strong {
+    color: var(--accent);
+}
+
+/* ================================
+   DASHBOARD CARDS
+================================ */
+.dashboard-grid {
+    max-width: 1000px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.dashboard-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid var(--border-light);
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+}
+
+.dashboard-card h3 {
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.dashboard-card p {
+    color: var(--muted);
+}
+
+/* Iconos */
+.icon {
+    font-size: 34px;
+    margin-bottom: 12px;
+    opacity: .9;
+}
+
+.list-item form {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.list-item form button {
+    width: fit-content;
+    padding: 8px 14px;
+}
